@@ -1,0 +1,67 @@
+# WallScape — Apache configuration: pretty URLs, security headers, cache denial.
+
+# -------------------------------------------------------------------------
+# Pretty URLs
+# -------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Never rewrite the runtime cache or real files.
+  RewriteRule ^cache/ - [F,L]
+
+  # /explore and /search map straight onto the entry points.
+  RewriteRule ^explore/?$ explore.php [L,QSA]
+  RewriteRule ^search/?$ search.php [L,QSA]
+
+  # /wallpaper/{provider}/{category}/{slug} and the WallpaperAccess variant.
+  RewriteRule ^wallpaper/([A-Za-z0-9._~-]+)/([A-Za-z0-9._~%-]+)/([A-Za-z0-9._~%-]+)/?$ details.php?provider=$1&category=$2&slug=$3 [L,QSA]
+
+  # Extensionless endpoint URLs.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^endpoints/([a-z0-9_-]+)$ endpoints/$1.php [L,QSA]
+</IfModule>
+
+# -------------------------------------------------------------------------
+# Security headers
+# -------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # Static assets are immutable for a year; HTML is handled by PHP.
+  <FilesMatch "\.(css|js|svg|png|jpg|jpeg|webp|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# -------------------------------------------------------------------------
+# Compression
+# -------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain
+</IfModule>
+
+# -------------------------------------------------------------------------
+# Deny access to internals
+# -------------------------------------------------------------------------
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(config\.php|router\.php)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+ErrorDocument 404 /404.php

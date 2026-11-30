@@ -1,0 +1,5 @@
+# Keep the directory, ignore its contents.
+*
+!.gitignore
+!.htaccess
+!index.php

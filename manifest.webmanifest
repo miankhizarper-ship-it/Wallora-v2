@@ -1,0 +1,13 @@
+{
+  "name": "WallScape",
+  "short_name": "WallScape",
+  "description": "4K, 5K and 8K wallpapers for desktop and mobile.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0b0f",
+  "theme_color": "#0a0b0f",
+  "icons": [
+    { "src": "/assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

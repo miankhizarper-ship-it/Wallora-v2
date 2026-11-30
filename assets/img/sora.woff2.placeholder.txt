@@ -1,0 +1,4 @@
+The display font is intentionally loaded from the system stack (--font-display
+falls back to ui-sans-serif/system-ui) so the site never blocks on a web font
+and needs no third-party font host. If you self-host Sora, drop
+`Sora-600.woff2` into this folder and add an @font-face block to style.css.

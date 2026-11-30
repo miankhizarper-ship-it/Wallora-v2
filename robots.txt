@@ -1,0 +1,8 @@
+# WallScape robots policy
+User-agent: *
+Allow: /
+Disallow: /cache/
+Disallow: /endpoints/download.php
+Disallow: /search.php?
+
+Sitemap: /sitemap.xml
