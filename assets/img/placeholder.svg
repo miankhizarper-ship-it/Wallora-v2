@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Wallpaper preview unavailable">
+  <rect width="480" height="300" fill="#14171f"/>
+  <g fill="none" stroke="#303750" stroke-width="3" stroke-linejoin="round">
+    <rect x="176" y="112" width="128" height="86" rx="10"/>
+    <path d="M196 178l32-32 22 22 16-16 26 26"/>
+    <circle cx="216" cy="138" r="7"/>
+  </g>
+  <text x="240" y="238" fill="#6b7488" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">Preview unavailable</text>
+</svg>

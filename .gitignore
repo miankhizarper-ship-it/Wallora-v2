@@ -1,0 +1,16 @@
+# Runtime cache (must stay writable, never committed)
+/cache/*.json
+/cache/*.lock
+/cache/img/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local tooling
+/node_modules/
+/vendor/
+/cache/img/*.bin
+/cache/img/*.json
+/cache/img/*.img
