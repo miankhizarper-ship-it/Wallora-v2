@@ -38,6 +38,11 @@ if ($categoriesResult['ok'] && is_array($categoriesResult['data'])) {
     }
 }
 
+// WallpaperAccess has no category endpoint, so its curated collections are listed.
+foreach (WA_COLLECTIONS as $collection) {
+    $add(absolute_url('explore.php', ['provider' => 'wallpaperaccess', 'category' => $collection]), null, '0.4', 'weekly');
+}
+
 // A handful of detail pages from the cached first page of the main listing.
 $listing = api_wallpapers('4kwallpapers', 1);
 if ($listing['ok'] && is_array($listing['data'])) {

@@ -199,13 +199,27 @@ const drawer = document.querySelector('[data-drawer]');
 const drawerOpenButton = document.querySelector('[data-drawer-open]');
 let drawerReturnFocus = null;
 
-const focusableSelector = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
+/** Elements inside the drawer that can currently receive focus. */
 function drawerFocusable() {
   if (!drawer) {
     return [];
   }
-  return Array.from(drawer.querySelectorAll(focusableSelector)).filter((node) => node.offsetParent !== null);
+  return Array.from(drawer.querySelectorAll(focusableSelector)).filter((node) => {
+    if (node.hasAttribute('hidden') || node.getAttribute('aria-hidden') === 'true') {
+      return false;
+    }
+    // offsetParent is unreliable for fixed-position subtrees, so prefer the
+    // computed style and fall back to "assume visible" when unavailable.
+    if (typeof window.getComputedStyle === 'function') {
+      const style = window.getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden') {
+        return false;
+      }
+    }
+    return true;
+  });
 }
 
 function openDrawer() {

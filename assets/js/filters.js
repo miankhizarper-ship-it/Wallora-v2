@@ -41,12 +41,13 @@ if (menu) {
     trigger?.setAttribute('aria-expanded', 'false');
   };
 
-  trigger?.addEventListener('click', () => {
+  // <details>/<summary> already toggles on click and on Enter/Space, so the
+  // handler only mirrors the state for assistive tech instead of re-toggling.
+  menu.addEventListener('toggle', () => {
     const open = menu.hasAttribute('open');
-    menu.toggleAttribute('open', !open);
-    trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
-    if (!open) {
-      filterInput?.focus();
+    trigger?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && filterInput) {
+      filterInput.focus();
     }
   });
 

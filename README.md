@@ -66,6 +66,7 @@ serve `cache/`, and falls back to `404.php`.
 | `SITE_URL` | Absolute origin, no trailing slash. Empty = auto-detect. **Set in production.** |
 | `BASE_PATH` | Sub-directory install. Empty = auto-detect. |
 | `PRETTY_URLS` | Emit `/explore` instead of `/explore.php`. Needs `.htaccess` or `router.php`. |
+| `ENABLE_PROVIDER_SWITCH` | Shows the header provider switch. Set `false` to present WallScape as a single-source gallery (WallpaperAccess stays reachable from Explore). |
 | `DEFAULT_PROVIDER` | `4kwallpapers` by default. |
 | `CACHE_TTL` | Listing/category/search cache lifetime (300s). |
 | `ERROR_CACHE_TTL` | How long upstream failures are remembered (30s). |

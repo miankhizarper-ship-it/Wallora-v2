@@ -66,13 +66,5 @@ $classes = 'grid' . ($compact ? ' grid--compact' : '');
 <div class="grid-end" data-grid-end hidden>You&rsquo;ve reached the end of this listing.</div>
 
 <template data-skeleton-template>
-  <?php for ($i = 0; $i < $skeletonCount; $i++): ?>
-  <li class="grid__item" aria-hidden="true">
-    <div class="skeleton-card">
-      <div class="skeleton skeleton-card__media"></div>
-      <div class="skeleton skeleton-card__line"></div>
-      <div class="skeleton skeleton-card__line skeleton-card__line--short"></div>
-    </div>
-  </li>
-  <?php endfor; ?>
+  <?= render_view('skeletons', ['count' => $skeletonCount, 'variant' => 'items']) ?>
 </template>

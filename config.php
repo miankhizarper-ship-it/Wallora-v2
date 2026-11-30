@@ -39,6 +39,13 @@ const PRETTY_URLS = false;
 /** Single source of truth for the wallpaper API. Never duplicate this URL. */
 const API_BASE = 'https://wallpapers-api.mkode.workers.dev';
 
+/**
+ * Show the provider switch in the header. WallScape is a single-source gallery
+ * by default: WallpaperAccess collections stay reachable from Explore, where
+ * their single-page behaviour is explained next to the filters.
+ */
+const ENABLE_PROVIDER_SWITCH = true;
+
 /** Default provider id. */
 const DEFAULT_PROVIDER = '4kwallpapers';
 

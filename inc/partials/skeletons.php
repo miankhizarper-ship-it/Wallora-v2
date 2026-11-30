@@ -6,9 +6,19 @@ declare(strict_types=1);
 $count = isset($count) ? max(1, (int) $count) : 8;
 /** @var string $variant  grid|detail|list */
 $variant = isset($variant) ? (string) $variant : 'grid';
-$variant = in_array($variant, ['grid', 'detail', 'list'], true) ? $variant : 'grid';
+$variant = in_array($variant, ['grid', 'items', 'detail', 'list'], true) ? $variant : 'grid';
 ?>
-<?php if ($variant === 'grid'): ?>
+<?php if ($variant === 'items'): ?>
+<?php for ($i = 0; $i < $count; $i++): ?>
+  <li class="grid__item" aria-hidden="true">
+    <div class="skeleton-card">
+      <div class="skeleton skeleton-card__media"></div>
+      <div class="skeleton skeleton-card__line"></div>
+      <div class="skeleton skeleton-card__line skeleton-card__line--short"></div>
+    </div>
+  </li>
+<?php endfor; ?>
+<?php elseif ($variant === 'grid'): ?>
 <ul class="grid" aria-hidden="true" data-skeleton-grid>
   <?php for ($i = 0; $i < $count; $i++): ?>
   <li class="grid__item">

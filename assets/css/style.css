@@ -2274,6 +2274,7 @@ kbd {
   .header-search { display: block; }
   .header-source { display: inline-flex; }
   .drawer { display: none; }
+  [data-drawer-open] { display: none; }
   .grid { --card-min: 240px; }
   .grid:not(.grid--compact) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
   .grid--compact { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }

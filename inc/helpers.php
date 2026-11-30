@@ -294,18 +294,35 @@ function is_crawler(): bool
     return false;
 }
 
-/** Render a view file with a data array; returns the produced HTML. */
+/**
+ * Render a partial with a data array and return the produced HTML.
+ *
+ * Uses an isolated function scope (no extract(), so the template can only see
+ * the variables explicitly passed in) and always restores the output buffer.
+ */
 function render_view(string $view, array $data = []): string
 {
     $file = __DIR__ . '/partials/' . $view . '.php';
     if (!is_file($file)) {
         return '';
     }
-    $render = static function (string $__file, array $__data): string {
-        extract($__data, EXTR_SKIP);
-        ob_start();
-        include $__file;
-        return (string) ob_get_clean();
-    };
-    return $render($file, $data);
+
+    $level = ob_get_level();
+    ob_start();
+    try {
+        (static function (string $__file, array $__data): void {
+            foreach ($__data as $__key => $__value) {
+                if (is_string($__key) && preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $__key) === 1) {
+                    ${$__key} = $__value;
+                }
+            }
+            include $__file;
+        })($file, $data);
+        return (string) ob_get_contents();
+    } finally {
+        // Drop any buffer the template may have left open.
+        while (ob_get_level() > $level) {
+            ob_end_clean();
+        }
+    }
 }
